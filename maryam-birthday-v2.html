@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Maryam</title>
+<meta name="claude:search" content="An interactive birthday surprise for Maryam. She opens a gift, then chooses what to explore: a heartfelt letter, three gift boxes, a birthday cake where she blows out candles and makes a wish, a set of reasons why she is loved, with soft love music playing throughout and a spoken voice saying I love you. A final surprise unlocks at the end. Elegant plum and gold design, like a premium digital greeting card.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg1:#1e0a1f;--bg2:#6b1d4f;--gold:#f6d98b;--ink:#fff8f2;--mut:rgba(255,248,242,.72);--card:rgba(255,255,255,.09);--line:rgba(255,255,255,.18);
+--serif:"Playfair Display",Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg1));background-color:var(--bg1);color:var(--ink);font-family:var(--sans);overflow:hidden}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+.heart{position:fixed;bottom:-30px;z-index:1;opacity:.55;animation:up linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-115vh) rotate(20deg);opacity:0}}
+.scene{position:fixed;inset:0;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .6s;z-index:2;padding:max(24px,env(safe-area-inset-top,0px)) 20px 28px}
+.scene.on{opacity:1;pointer-events:auto}
+.in{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:620px;margin:auto}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.15}
+h1{font-size:clamp(34px,9vw,60px)}
+h2{font-size:clamp(26px,6.5vw,40px);margin-bottom:6px}
+.name{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:clamp(52px,17vw,104px);line-height:1.05;margin:8px 0;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--gold);margin-bottom:14px}
+p.sub{color:var(--mut);font-size:17px;line-height:1.55;margin-top:10px;max-width:460px}
+.btn{margin-top:26px;background:var(--gold);color:#3a0a30;border:0;border-radius:40px;padding:15px 34px;font:600 17px var(--sans);cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);box-shadow:none;padding:11px 24px;font-size:15px}
+.gift{font-size:92px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.1) rotate(-3deg)}}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;width:100%}
+.tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 12px;color:var(--ink);cursor:pointer;font:500 15px var(--sans);backdrop-filter:blur(6px)}
+.tile .e{display:block;font-size:40px;margin-bottom:8px}
+.tile small{display:block;color:var(--mut);font-size:12px;margin-top:3px}
+.tile.done::after{content:"✓";position:absolute;top:10px;right:12px;color:var(--gold);font-weight:700}
+.prog{margin-top:18px;color:var(--mut);font-size:14px}
+.letter{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 24px;text-align:left;margin-top:14px;line-height:1.75;font-size:17px}
+.letter p{margin-bottom:14px}
+.sign{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:22px}
+.boxes{display:flex;gap:12px;margin-top:22px;width:100%}
+.box{flex:1;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 8px;cursor:pointer;color:var(--ink);font:500 14px var(--sans)}
+.box .e{display:block;font-size:46px;margin-bottom:6px}
+.box.open{border-color:var(--gold)}
+.reveal{min-height:96px;margin-top:20px;font-family:var(--serif);font-size:clamp(20px,5vw,26px);line-height:1.45;max-width:480px}
+.cake{font-size:76px;margin-top:10px}
+.candles{display:flex;gap:10px;justify-content:center;margin:8px 0 0}
+.candle{font-size:46px;background:none;border:0;cursor:pointer;transition:filter .4s,opacity .4s}
+.candle.out{filter:grayscale(1);opacity:.35}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px 22px;margin-top:20px;min-height:170px;width:100%;display:flex;flex-direction:column;justify-content:center}
+.rc .n{color:var(--gold);letter-spacing:.2em;font-size:12px;margin-bottom:10px}
+.rc .t{font-family:var(--serif);font-size:clamp(22px,5.5vw,30px);line-height:1.4}
+.back{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:16px}
+.opts{display:grid;gap:10px;width:100%;margin-top:18px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 18px;color:var(--ink);font:500 16px var(--sans);cursor:pointer;text-align:left}
+.opt.good{border-color:#86efac;background:rgba(134,239,172,.16)}
+.opt.bad{border-color:#fda4af;background:rgba(253,164,175,.14)}
+.vh{font-size:110px;margin-bottom:10px}
+.vh.beat{animation:beat 1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.18)}40%{transform:scale(1.04)}60%{transform:scale(1.14)}}
+.mute{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:6;display:none;background:var(--card);border:1px solid var(--line);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.gift{animation:none}.heart{display:none}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<button class="mute" id="mute" aria-label="Turn music on or off">🔊</button>
+
+<section class="scene on" id="intro"><div class="in">
+  <div class="gift" aria-hidden="true">🎁</div>
+  <div class="eyebrow" style="margin-top:18px">A little something</div>
+  <h1>For you, <span id="n0"></span></h1>
+  <p class="sub">Someone made this just for you today. Turn your volume up and tap to open it.</p>
+  <button class="btn" id="open">Open your gift</button>
+</div></section>
+
+<section class="scene" id="wish"><div class="in">
+  <div class="eyebrow">Today is all about</div>
+  <h1>Happy Birthday</h1>
+  <div class="name" id="n1"></div>
+  <p class="sub">You get to choose how this goes. Explore everything, in any order you like.</p>
+  <button class="btn" id="toHub">Let’s begin</button>
+</div></section>
+
+<section class="scene" id="hub"><div class="in">
+  <h2>Choose what to open</h2>
+  <p class="sub" style="margin-top:0">Four little surprises are waiting.</p>
+  <div class="tiles">
+    <button class="tile" data-go="letter" data-k="letter"><span class="e">💌</span>A letter<small>Read it slowly</small></button>
+    <button class="tile" data-go="boxes" data-k="boxes"><span class="e">🎁</span>Pick a gift box<small>Three to open</small></button>
+    <button class="tile" data-go="cake" data-k="cake"><span class="e">🎂</span>Make a wish<small>Blow the candles</small></button>
+    <button class="tile" data-go="reasons" data-k="reasons"><span class="e">💖</span>Why you’re loved<small>Tap through</small></button>
+  </div>
+  <div class="prog" id="prog"></div>
+  <button class="btn" id="finalBtn" style="display:none">Open the final surprise</button>
+</div></section>
+
+<section class="scene" id="letter"><button class="btn ghost back" data-go="hub">← Back</button><div class="in" style="padding-top:44px">
+  <div class="eyebrow">A letter for you</div>
+  <div class="letter" id="ltr"></div>
+  <button class="btn" id="ltrDone">Close the letter</button>
+</div></section>
+
+<section class="scene" id="boxes"><button class="btn ghost back" data-go="hub">← Back</button><div class="in">
+  <h2>Pick a gift box</h2>
+  <p class="sub" style="margin-top:0">Open all three if you like.</p>
+  <div class="boxes" id="bx"></div>
+  <div class="reveal" id="rv"></div>
+</div></section>
+
+<section class="scene" id="cake"><button class="btn ghost back" data-go="hub">← Back</button><div class="in">
+  <h2>Make a wish</h2>
+  <p class="sub" style="margin-top:0" id="cakeSub">Close your eyes, think of your wish, then tap each candle to blow it out.</p>
+  <div class="candles" id="cd"></div>
+  <div class="cake" aria-hidden="true">🎂</div>
+</div></section>
+
+<section class="scene" id="reasons"><button class="btn ghost back" data-go="hub">← Back</button><div class="in">
+  <h2>Why you’re loved</h2>
+  <div class="rc"><div class="n" id="rn"></div><div class="t" id="rt"></div></div>
+  <button class="btn" id="rNext">Next</button>
+</div></section>
+
+<section class="scene" id="final"><div class="in">
+  <div style="font-size:64px" aria-hidden="true">❤️</div>
+  <div class="eyebrow">With all my love</div>
+  <h1>Happy Birthday</h1>
+  <div class="name" id="n2"></div>
+  <p class="sub">Thank you for being exactly who you are. This year, and every year after, you deserve the very best.</p>
+  <button class="btn" id="sayBtn">🗣 Hear it again</button>
+  <button class="btn ghost" data-go="hub">Back to the surprises</button>
+</div></section>
+
+<script>
+// ===== Edit these =====
+const NAME = "Maryam";
+const LETTER = [
+  "Dear " + NAME + ",",
+  "Happy Birthday. Today is a reminder of how lucky this world is to have you, and how lucky I am to have you in my life.",
+  "You bring warmth into every room and calm into every storm. Your kindness, your smile and the way you care make ordinary days feel special.",
+  "I hope this year gives you everything you deserve: joy that lasts, dreams that come true, and people who cherish you as much as I do.",
+  "Thank you for being you."
+];
+const SIGN = "With all my love";
+const BOXES = [
+  ["🎀", "A promise", "I promise to keep choosing you, on the easy days and on the hard ones."],
+  ["🌟", "A wish", "May this year bring you peace, success and endless reasons to smile."],
+  ["🎈", "A surprise", "You deserve a celebration as beautiful as you are. Let’s make one soon."]
+];
+const REASONS = [
+  "Your smile makes any day better.",
+  "You are kind in ways you never even notice.",
+  "You make me want to be a better person.",
+  "Talking to you is my favourite part of the day.",
+  "You make ordinary moments feel special.",
+  "Your laugh is my favourite sound.",
+  "You are strong and gentle at the same time.",
+  "You are simply you, and that is more than enough."
+];
+// ======================
+const $ = id => document.getElementById(id);
+const done = new Set();
+["n0", "n1", "n2"].forEach(i => $(i).textContent = NAME);
+$("ltr").innerHTML = LETTER.map(l => `<p>${l}</p>`).join("") + `<div class="sign">${SIGN}</div>`;
+
+const cv = $("cv"), ctx = cv.getContext("2d");
+let parts = [], raf = null, heartTimer = null;
+const size = () => { cv.width = innerWidth; cv.height = innerHeight; };
+addEventListener("resize", size); size();
+function burst(n) {
+  const cols = ["#f6d98b", "#f472b6", "#fb7185", "#ffffff", "#c084fc"];
+  for (let i = 0; i < n; i++) parts.push({ x: Math.random() * cv.width, y: -10, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 4, s: 5 + Math.random() * 6, c: cols[i % 5], r: Math.random() * 6 });
+  if (!raf) loop();
+}
+function loop() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.y < cv.height + 20);
+  for (const p of parts) { p.x += p.vx; p.y += p.vy; p.r += .1; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 3, p.s, p.s / 1.6); ctx.restore(); }
+  raf = parts.length ? requestAnimationFrame(loop) : null;
+}
+function hearts() {
+  clearInterval(heartTimer);
+  heartTimer = setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart"; h.textContent = ["❤️", "💖", "💕", "💗"][Math.floor(Math.random() * 4)];
+    h.style.left = Math.random() * 95 + "vw"; h.style.fontSize = 16 + Math.random() * 26 + "px"; h.style.animationDuration = 7 + Math.random() * 5 + "s";
+    document.body.appendChild(h); setTimeout(() => h.remove(), 12500);
+  }, 600);
+}
+function go(id) { document.querySelectorAll(".scene").forEach(s => s.classList.toggle("on", s.id === id)); if (id === "hub") renderHub(); }
+function mark(k) { done.add(k); }
+function renderHub() {
+  document.querySelectorAll(".tile").forEach(t => t.classList.toggle("done", done.has(t.dataset.k)));
+  $("prog").textContent = done.size + " of 4 opened";
+  $("finalBtn").style.display = done.size === 4 ? "inline-block" : "none";
+  if (done.size === 4) $("prog").textContent = "All four opened. One more surprise is ready.";
+}
+
+document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
+$("open").onclick = () => { go("wish"); burst(150); hearts(); $("mute").style.display = "block"; startMusic(); setTimeout(say, 900); };
+$("toHub").onclick = () => go("hub");
+$("ltrDone").onclick = () => { mark("letter"); go("hub"); };
+$("finalBtn").onclick = () => { go("final"); burst(240); setTimeout(() => burst(160), 2500); setTimeout(say, 800); };
+
+// gift boxes
+const opened = new Set();
+$("bx").innerHTML = BOXES.map((b, i) => `<button class="box" data-b="${i}"><span class="e">${b[0]}</span>${b[1]}</button>`).join("");
+$("bx").onclick = e => {
+  const b = e.target.closest(".box"); if (!b) return;
+  const i = +b.dataset.b; opened.add(i); b.classList.add("open");
+  $("rv").textContent = BOXES[i][2]; burst(40);
+  if (opened.size === BOXES.length) mark("boxes");
+};
+
+// candles
+let lit = 5;
+$("cd").innerHTML = Array.from({ length: 5 }, () => `<button class="candle" aria-label="Blow out candle">🕯️</button>`).join("");
+$("cd").onclick = e => {
+  const c = e.target.closest(".candle"); if (!c || c.classList.contains("out")) return;
+  c.classList.add("out"); lit--;
+  if (lit === 0) { $("cakeSub").textContent = "Your wish has been made. May it come true."; mark("cake"); burst(200); }
+};
+
+// reasons
+let ri = 0;
+function showReason() {
+  $("rn").textContent = "REASON " + (ri + 1) + " OF " + REASONS.length;
+  $("rt").textContent = REASONS[ri];
+  $("rNext").textContent = ri === REASONS.length - 1 ? "Done" : "Next";
+}
+$("rNext").onclick = () => {
+  if (ri === REASONS.length - 1) { mark("reasons"); ri = 0; showReason(); go("hub"); return; }
+  ri++; showReason();
+};
+showReason();
+
+// background music (soft chords made in the browser) plays across the whole site, plus a spoken message
+let ac = null, musicT = null, step = 0, playing = false;
+const CH = [[261.63, 329.63, 392], [196, 246.94, 293.66], [220, 261.63, 329.63], [174.61, 220, 261.63]];
+const PAT = [0, 1, 2, 1, 2, 1, 0, 1];
+function tone(f, t, d, type, v) {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .03); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + .05);
+}
+function say() {
+  if (!("speechSynthesis" in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance("I love you, " + NAME + ".");
+    u.rate = .85; u.pitch = 1.15; u.volume = 1;
+    const vs = speechSynthesis.getVoices();
+    const v = vs.find(x => /^en/i.test(x.lang) && /female|samantha|zira|karen|moira|google uk english female/i.test(x.name)) || vs.find(x => /^en/i.test(x.lang));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function startMusic() {
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) { return; }
+  if (playing) return;
+  playing = true; step = 0;
+  musicT = setInterval(() => {
+    const t = ac.currentTime + .05, c = CH[Math.floor(step / 8) % 4], n = step % 8;
+    if (n === 0) { tone(c[0] / 2, t, 3.9, "triangle", .07); tone(c[1], t, 3.9, "sine", .03); }
+    tone(c[PAT[n]] * 2, t, 1.1, "sine", .08);
+    step++;
+  }, 480);
+  $("mute").textContent = "🔊";
+}
+function stopMusic() {
+  playing = false; clearInterval(musicT);
+  $("mute").textContent = "🔇";
+}
+$("mute").onclick = () => playing ? stopMusic() : startMusic();
+$("sayBtn").onclick = say;
+</script>
+</body>
+</html>
